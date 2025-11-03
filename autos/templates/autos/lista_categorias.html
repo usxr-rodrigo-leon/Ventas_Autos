@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+  <!-- Encabezado -->
+  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-2">
+    <h2 class="text-light fw-bold mb-0">
+      <i class="bi bi-tags-fill text-danger"></i> Categorías registradas
+    </h2>
+    <a href="{% url 'agregar_categoria' %}" class="btn btn-danger fw-semibold">
+      <i class="bi bi-plus-circle"></i> Nueva Categoría
+    </a>
+  </div>
+
+  <!-- Tabla -->
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle border-secondary">
+      <thead class="table-danger text-dark">
+        <tr>
+          <th style="width: 10%;">ID</th>
+          <th>Nombre</th>
+          <th class="text-center" style="width: 25%;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in categorias %}
+        <tr id="cat-{{ c.id }}">
+          <td>{{ c.id }}</td>
+          <td class="fw-semibold">{{ c.nombre }}</td>
+          <td class="text-center">
+            <a href="{% url 'editar_categoria' c.id %}" class="btn btn-outline-warning btn-sm me-2">
+              <i class="bi bi-pencil-square"></i> Editar
+            </a>
+            <button class="btn btn-outline-danger btn-sm eliminar-cat" data-id="{{ c.id }}" data-nombre="{{ c.nombre }}">
+              <i class="bi bi-trash"></i> Eliminar
+            </button>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="text-center text-secondary py-4">
+            No hay categorías registradas.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⚡ Script SweetAlert2 + Animación -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.eliminar-cat').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = this.dataset.id;
+      const nombre = this.dataset.nombre;
+
+      Swal.fire({
+        title: `¿Eliminar la categoría "${nombre}"?`,
+        text: "Esta acción no se puede deshacer.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#dc2626",
+        cancelButtonColor: "#6b7280",
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar",
+        background: "rgba(20, 20, 20, 0.9)",
+        color: "#f3f4f6",
+        backdrop: "rgba(0,0,0,0.5)"
+      }).then(result => {
+        if (result.isConfirmed) {
+          fetch(`/categorias/${id}/eliminar/`, {
+            method: "POST",
+            headers: {
+              "X-CSRFToken": "{{ csrf_token }}",
+            }
+          })
+          .then(response => {
+            if (response.ok) {
+              const fila = document.getElementById(`cat-${id}`);
+              // 💫 Animación suave al eliminar
+              fila.style.transition = "opacity 0.6s ease, transform 0.5s ease";
+              fila.style.opacity = "0";
+              fila.style.transform = "scale(0.97)";
+              setTimeout(() => fila.remove(), 600);
+
+              Swal.fire({
+                title: "Eliminado",
+                text: "La categoría fue eliminada correctamente.",
+                icon: "success",
+                background: "rgba(20, 20, 20, 0.9)",
+                color: "#f3f4f6",
+                timer: 1800,
+                showConfirmButton: false
+              });
+            } else {
+              Swal.fire("Error", "No se pudo eliminar la categoría.", "error");
+            }
+          });
+        }
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

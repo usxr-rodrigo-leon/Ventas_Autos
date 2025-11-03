@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <!-- Encabezado -->
+  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-2 flex-wrap gap-3">
+    <h2 class="text-light fw-bold mb-0">
+      <i class="bi bi-car-front-fill text-danger"></i> Catálogo de Autos
+    </h2>
+    <a href="{% url 'agregar_auto' %}" class="btn btn-danger fw-semibold px-4 py-2" style="min-width: 150px;">
+      <i class="bi bi-plus-circle"></i> Nuevo Auto
+    </a>
+  </div>
+
+  <!-- Filtro de categorías -->
+  <form method="get" class="d-flex flex-wrap gap-3 mb-4">
+    <select name="categoria" class="form-select bg-dark text-light border-secondary" style="max-width: 350px;">
+      <option value="">Todas las categorías</option>
+      {% for categoria in categorias %}
+        <option value="{{ categoria.id }}" {% if categoria.id|stringformat:'s' == categoria_sel %}selected{% endif %}>
+          {{ categoria.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-outline-danger fw-semibold px-4 py-2" style="min-width: 150px;">
+      <i class="bi bi-funnel"></i> Filtrar
+    </button>
+  </form>
+
+  <!-- Listado de autos -->
+  <div class="row g-4">
+    {% for a in autos %}
+    <div class="col-sm-6 col-md-4 col-lg-3" id="auto-{{ a.id }}">
+      <div class="card h-100 bg-dark border-secondary">
+        {% if a.imagen %}
+          <img class="card-img-top rounded-top" src="{{ a.imagen.url }}" alt="{{ a.marca }} {{ a.modelo }}" style="height:200px; object-fit:cover;">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title text-white">{{ a.marca }} {{ a.modelo }}</h5>
+          <span class="badge bg-danger mb-2">{{ a.categoria.nombre }}</span>
+          <p class="card-text small text-secondary">{{ a.descripcion|truncatechars:100 }}</p>
+        </div>
+        <div class="card-footer bg-dark text-center border-0">
+          <a href="{% url 'detalle_auto' a.id %}" class="btn btn-outline-light btn-sm me-2">
+            <i class="bi bi-eye"></i>
+          </a>
+          <a href="{% url 'editar_auto' a.id %}" class="btn btn-outline-warning btn-sm me-2">
+            <i class="bi bi-pencil-square"></i>
+          </a>
+          <button class="btn btn-outline-danger btn-sm eliminar-auto" data-id="{{ a.id }}" data-nombre="{{ a.marca }} {{ a.modelo }}">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-secondary text-center mt-5">No hay autos disponibles.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- 🧠 Script de eliminación con SweetAlert2 + animación -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.eliminar-auto').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = this.dataset.id;
+      const nombre = this.dataset.nombre;
+
+      Swal.fire({
+        title: `¿Eliminar "${nombre}"?`,
+        text: "Esta acción no se puede deshacer.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#dc2626",
+        cancelButtonColor: "#6b7280",
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar",
+        background: "rgba(20, 20, 20, 0.9)",
+        color: "#f3f4f6",
+        backdrop: "rgba(0,0,0,0.5)"
+      }).then(result => {
+        if (result.isConfirmed) {
+          fetch(`/autos/${id}/eliminar/`, {
+            method: "POST",
+            headers: { "X-CSRFToken": "{{ csrf_token }}" }
+          })
+          .then(response => {
+            if (response.ok) {
+              const card = document.getElementById(`auto-${id}`);
+              card.style.transition = "opacity 0.6s ease, transform 0.5s ease";
+              card.style.opacity = "0";
+              card.style.transform = "scale(0.9)";
+              setTimeout(() => card.remove(), 600);
+
+              Swal.fire({
+                title: "Eliminado",
+                text: "El auto fue eliminado correctamente.",
+                icon: "success",
+                background: "rgba(20, 20, 20, 0.9)",
+                color: "#f3f4f6",
+                timer: 1800,
+                showConfirmButton: false
+              });
+            } else {
+              Swal.fire("Error", "No se pudo eliminar el auto.", "error");
+            }
+          });
+        }
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

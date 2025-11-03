@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="min-vh-85 d-flex flex-column justify-content-center align-items-center">
+  <div class="card p-5 w-100 shadow-lg" style="max-width: 900px;">
+    <h2 class="page-title text-center mb-5 fw-bold text-danger">
+      <i class="bi bi-car-front-fill"></i> Agregar Nuevo Auto
+    </h2>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      <!-- FILA 1: MARCA Y MODELO -->
+      <div class="row g-4 mb-3 align-items-center">
+        <div class="col-md-6">
+          <label class="form-label text-uppercase fw-semibold text-light mb-2">Marca</label>
+          {{ form.marca }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label text-uppercase fw-semibold text-light mb-2">Modelo</label>
+          {{ form.modelo }}
+        </div>
+      </div>
+
+      <!-- FILA 2: DESCRIPCIÓN -->
+      <div class="mb-4">
+        <label class="form-label text-uppercase fw-semibold text-light mb-2">Descripción</label>
+        {{ form.descripcion }}
+      </div>
+
+      <!-- FILA 3: CATEGORÍA E IMAGEN -->
+      <div class="row g-4 mb-4 align-items-center">
+        <div class="col-md-6">
+          <label class="form-label text-uppercase fw-semibold text-light mb-2">Categoría</label>
+          {{ form.categoria }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label text-uppercase fw-semibold text-light mb-2">Imagen</label>
+          {{ form.imagen }}
+        </div>
+      </div>
+
+      <!-- BOTONES -->
+      <div class="text-center mt-5">
+        <button class="btn btn-danger px-5 py-2 me-3 fw-semibold" type="submit">
+          <i class="bi bi-save-fill"></i> Guardar
+        </button>
+        <a href="/" class="btn btn-outline-light px-5 py-2 fw-semibold">
+          <i class="bi bi-x-circle"></i> Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+/* 🌹 Estilo Premium Rodrigo León */
+form input, form select, form textarea {
+  width: 100%;
+  border-radius: 10px;
+  background-color: #101010;
+  color: #f8f9fa;
+  border: 1px solid #333;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.25);
+  outline: none;
+}
+
+label.form-label {
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+textarea {
+  min-height: 200px;
+  resize: none;
+}
+
+.row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.card form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+</style>
+
+{% endblock %}

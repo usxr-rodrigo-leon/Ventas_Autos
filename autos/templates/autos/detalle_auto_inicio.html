@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+  <div class="card bg-dark border-secondary shadow-lg">
+    {% if auto.imagen %}
+      <img src="{{ auto.imagen.url }}" class="card-img-top rounded-top" alt="{{ auto.marca }} {{ auto.modelo }}" style="max-height: 550px; object-fit: cover;">
+    {% endif %}
+
+    <div class="card-body">
+      <h2 class="text-danger fw-bold">{{ auto.marca }} {{ auto.modelo }}</h2>
+      <span class="badge bg-danger mb-3">{{ auto.categoria.nombre }}</span>
+
+      <p class="text-light fs-5">{{ auto.descripcion }}</p>
+
+      <p class="text-secondary small mt-4">
+        Publicado el {{ auto.fecha_publicacion|date:"d M Y" }}
+      </p>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="{% url 'inicio' %}" class="btn btn-outline-light px-4">
+      ← Volver al inicio
+    </a>
+  </div>
+</div>
+
+{% endblock %}

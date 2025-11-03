@@ -1,0 +1,52 @@
+:root{
+    --accent: #dc2626; /* red-600 */
+    --accent-dark: #b91c1c;
+    --bg-dark: #0b0b0b;
+}
+body{
+    background: #111;
+    color: #e5e7eb;
+}
+.card{
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+}
+.btn-danger{
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+.btn-danger:hover{ background-color: var(--accent-dark); border-color: var(--accent-dark);}
+
+.hero{
+    background: linear-gradient(135deg, rgba(220,38,38,.15), rgba(0,0,0,.5)), url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2062&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    border-radius: 1rem;
+    color: #fff;
+}
+.hero h1{ text-shadow: 0 10px 30px rgba(0,0,0,.8); }
+
+/* Watermark with Rodrigo León */
+.watermark::after{
+    content: "Rodrigo León";
+    position: fixed;
+    bottom: 5vh;
+    right: -10vw;
+    font-size: 8rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.03);
+    transform: rotate(-15deg);
+    pointer-events: none;
+    z-index: 0;
+}
+main .container{ position: relative; z-index: 1; }
+
+.tag{
+    display:inline-block;
+    padding:.2rem .5rem;
+    background:#300;
+    border:1px solid #600;
+    color:#fca5a5;
+    font-size:.8rem;
+    border-radius:.4rem;
+}

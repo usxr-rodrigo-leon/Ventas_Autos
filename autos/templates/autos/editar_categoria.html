@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="min-vh-85 d-flex flex-column justify-content-center align-items-center">
+  <div class="card p-5 w-100 shadow-lg border border-secondary" style="max-width: 700px;">
+    <h2 class="page-title text-center mb-4 fw-bold text-warning">
+      <i class="bi bi-pencil-square"></i> Editar Categoría
+    </h2>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <!-- Campo de nombre -->
+      <div class="mb-4">
+        <label class="form-label text-uppercase fw-semibold text-light mb-2">Nombre de Categoría</label>
+        {{ form.nombre }}
+      </div>
+
+      <!-- Botones -->
+      <div class="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap">
+        <button class="btn btn-warning px-5 py-2 fw-semibold text-dark" type="submit">
+          <i class="bi bi-save-fill"></i> Guardar Cambios
+        </button>
+
+        <a href="{% url 'lista_categorias' %}" class="btn btn-outline-light px-5 py-2 fw-semibold">
+          <i class="bi bi-list-ul"></i> Ver Categorías
+        </a>
+
+        <a href="/" class="btn btn-outline-secondary px-5 py-2 fw-semibold">
+          <i class="bi bi-x-circle"></i> Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

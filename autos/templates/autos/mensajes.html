@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="card mx-auto shadow-lg p-5 bg-dark text-light" style="max-width: 700px; border-radius: 20px; border: 1px solid #333;">
+        
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-danger">
+                <i class="bi bi-envelope-fill"></i> Mensajes
+            </h2>
+            <p class="text-secondary">Déjanos un mensaje y te responderemos pronto</p>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="{{ form.nombre.id_for_label }}" class="form-label text-uppercase fw-bold text-light">Nombre</label>
+                    {{ form.nombre }}
+                </div>
+                <div class="col-md-6">
+                    <label for="{{ form.correo.id_for_label }}" class="form-label text-uppercase fw-bold text-light">Correo</label>
+                    {{ form.correo }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="{{ form.contenido.id_for_label }}" class="form-label text-uppercase fw-bold text-light">Contenido</label>
+                {{ form.contenido }}
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-danger px-4 me-3 rounded-3 shadow-sm">
+                    <i class="bi bi-send-fill"></i> Enviar
+                </button>
+                <a href="{% url 'inicio' %}" class="btn btn-outline-light px-4 rounded-3 shadow-sm">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

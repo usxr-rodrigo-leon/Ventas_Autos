@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero p-5 mb-4">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <h1 class="display-5 fw-bold">Bienvenido a <span class="text-danger">Venta de Autos</span></h1>
+      <p class="lead">Explora nuestro catálogo con los mejores modelos. Agrega tus autos en minutos y gestiona categorías.</p>
+      <div class="d-flex gap-2">
+        <a href="{% url 'lista_autos' %}" class="btn btn-danger btn-lg">Ver Autos</a>
+        <a href="{% url 'agregar_auto' %}" class="btn btn-outline-light btn-lg">Publicar Auto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h3 class="text-light fw-bold mb-4">Últimos autos</h3>
+{% if autos %}
+  <div class="row g-4">
+    {% for a in autos %}
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <!-- Tarjeta clickeable -->
+        <a href="{% url 'detalle_auto_inicio' a.id %}" class="text-decoration-none text-light">
+          <div class="card h-100 bg-dark border-secondary hover-shadow" style="cursor:pointer;">
+            {% if a.imagen %}
+              <img class="card-img-top rounded-top" src="{{ a.imagen.url }}" alt="{{ a.marca }} {{ a.modelo }}" style="height:200px; object-fit:cover;">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title text-white">{{ a.marca }} {{ a.modelo }}</h5>
+              <span class="badge bg-danger mb-2">{{ a.categoria.nombre }}</span>
+              <p class="card-text small text-secondary">{{ a.descripcion|truncatechars:100 }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-dark border-danger">
+    No hay autos aún. ¡Sé el primero en 
+    <a href="{% url 'agregar_auto' %}" class="link-danger">publicar</a>!
+  </div>
+{% endif %}
+{% endblock %}

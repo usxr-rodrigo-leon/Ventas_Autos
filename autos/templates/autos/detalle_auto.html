@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="card bg-dark text-light shadow-lg mx-auto" style="max-width: 900px; border-radius: 20px;">
+        {% if auto.imagen %}
+        <img src="{{ auto.imagen.url }}" class="card-img-top rounded-top" alt="{{ auto.marca }}" style="height: 400px; object-fit: cover;">
+        {% endif %}
+        <div class="card-body p-4">
+            <h2 class="card-title text-danger fw-bold">{{ auto.marca }} {{ auto.modelo }}</h2>
+            <span class="badge bg-danger mb-3">{{ auto.categoria.nombre }}</span>
+            <p class="fs-5 text-secondary">{{ auto.descripcion }}</p>
+            <p class="text-muted mt-3">Publicado el {{ auto.fecha_publicacion|date:"d M Y" }}</p>
+
+            <div class="mt-4 text-center">
+                <a href="{% url 'editar_auto' auto.id %}" class="btn btn-warning me-2">
+                    <i class="bi bi-pencil-square"></i> Editar
+                </a>
+                <a href="{% url 'eliminar_auto' auto.id %}" class="btn btn-outline-danger">
+                    <i class="bi bi-trash"></i> Eliminar
+                </a>
+                <a href="{% url 'lista_autos' %}" class="btn btn-outline-light ms-2">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
